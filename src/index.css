@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --color-ios-blue: #007aff;
+  --color-ios-gray: #8e8e93;
+  --color-ios-bg: #f2f2f7;
+  --color-ios-line: rgba(60, 60, 67, 0.12);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1c1c1e;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 16px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+/* Leaflet の見た目を落ち着いたトーンに */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #f2f2f7;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-radius: 6px 0 0 0;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  color: #1c1c1e !important;
+  border-bottom-color: rgba(60, 60, 67, 0.12) !important;
+}
+
+/* 単独投稿のピン */
+.report-pin {
+  background: transparent;
+  border: none;
+}
+.report-pin__dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+.report-pin--selected .report-pin__dot {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.35), 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 複数投稿のクラスタ */
+.report-cluster {
+  background: transparent;
+  border: none;
+}
+.report-cluster__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c1c1e;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  border: 4px solid var(--ring, #ff9500);
+  box-sizing: border-box;
+}
+
+/* 投稿場所選択のピン */
+.pick-pin {
+  background: transparent;
+  border: none;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-sheet {
+  animation: sheet-up 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet {
+    animation: none;
+  }
+}
